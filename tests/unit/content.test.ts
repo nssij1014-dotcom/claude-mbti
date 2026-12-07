@@ -55,6 +55,16 @@ describe("디자인 토큰 대비 (PRD 5.2)", () => {
     ["success", "bg", 4.5],
     ["line-strong", "bg", 3],
     ["focus", "bg", 3],
+    // 옐로우는 면으로만 쓰고 그 위 글자는 잉크 (PRD 5.2)
+    ["fg", "accent", 4.5],
+    ["fg", "accent-hover", 4.5],
+    ["fg", "primary-soft", 4.5],
+    ["focus", "accent", 3],
+    ["accent", "fg", 4.5],
+    ["warn", "warn-bg", 4.5],
+    ["toast-success", "fg", 4.5],
+    ["toast-error", "fg", 4.5],
+    ["toast-info", "fg", 4.5],
   ])("%s on %s ≥ %d:1", (fg, bg, min) => {
     expect(contrastRatio(token(fg), token(bg))).toBeGreaterThanOrEqual(min);
   });
