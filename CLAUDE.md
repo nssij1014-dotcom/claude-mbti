@@ -32,7 +32,8 @@ PRD와 다르게 정한 것(이유):
 - 브라우저 코드에서는 zod를 쓰지 않는다(`lib/guards.ts` 경량 검사): zod가 `/test` 번들 예산을 넘긴다. 서버 입력 검증은 zod 그대로.
 - GitHub Pages에 정적 버전을 추가로 배포한다(`.github/workflows/deploy-pages.yml`, main 푸시 시): 서버 없이 테스트·결과·유형 소개를 볼 수 있게 하기 위함. `npm run build:static`이 서버 전용 라우트(`app/api`, `middleware.ts`, `/result`, `/stats`, 유형 OG 이미지)를 빼고 정적 전용 라우트(`static-export/app`)를 더한 사본을 빌드하므로 결과 저장·통계는 없다. 대신 결과 이미지는 빌드 때 유형별로 미리 만들고(`/og/{CODE}/{feed|story|og}.png`, 응답 점수 막대 없음), 공유는 유형 소개 페이지 링크로 한다(`components/result/share.ts`). 클라이언트 분기는 `lib/deploy.ts`의 `IS_STATIC_EXPORT`로만 하고, `<img src>`·history API 경로는 `withBase()`로 basePath를 붙인다. 전체 기능 배포는 Vercel 그대로.
 
-인증·회원 기능은 없다. 로그인, 이메일, 이름 입력 UI나 테이블을 만들지 않는다. (PRD 1.5)
+회원 기능은 없다. 이메일·이름 입력 UI나 사용자 테이블을 만들지 않는다. (PRD 1.5)
+- 예외: 구글 로그인(선택 기능, PRD 1.5 변경). Auth.js v5 + JWT 세션 쿠키만 쓰고 DB에 사용자를 저장하지 않는다(`lib/server/auth.ts`). 로그인 없이도 모든 기능이 동작해야 하며, 결과를 계정에 묶지 않는다. 헤더 버튼(`components/layout/AuthButton.tsx`)은 SSG 유지와 `/test` 번들 예산 때문에 서버 `auth()`·`next-auth/react` 없이 `/api/auth/*`를 직접 호출한다. `AUTH_*` 환경 변수가 없거나 정적 배포면 버튼이 사라진다.
 
 ---
 
@@ -208,7 +209,7 @@ DB ↔ API 필드 변환은 리포지토리 계층에서 한 번만 한다.
 
 ## 7. 작업 원칙
 
-1. **PRD 범위 밖 기능을 만들지 않는다.** Won't 항목(로그인, 결제, CMS, 인구통계 통계, 다국어)은 요청이 없으면 구현하지 않는다. 우선순위는 Must → Should → Could. (PRD 8.1)
+1. **PRD 범위 밖 기능을 만들지 않는다.** Won't 항목(회원가입, 결제, CMS, 인구통계 통계, 다국어)은 요청이 없으면 구현하지 않는다. 우선순위는 Must → Should → Could. (PRD 8.1)
 2. **로직은 한 곳에.** 판정, 비율 계산, 고지 문구, 마이크로카피, 이벤트명, 디자인 토큰은 단일 출처에서 import 한다.
 3. **실패해도 결과는 보인다.** 사용자가 결과를 보는 경로는 네트워크·통계·이미지·SDK 실패와 무관하게 동작해야 한다. 부가 기능만 비활성화한다.
 4. **모바일·인앱 브라우저가 기본 환경이다.** 375px, 카카오톡·인스타그램 인앱 브라우저, 중급 Android 기기에서 먼저 확인한다. 이미지 저장은 `<a download>` → Web Share(files) → 길게 눌러 저장 안내 순으로 폴백한다.

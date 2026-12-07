@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { cn } from "@/components/ui/cn";
 import { IS_STATIC_EXPORT } from "@/lib/deploy";
+import { AuthButton } from "./AuthButton";
 
 // 정적 배포에는 통계 페이지가 없다.
 const withoutStats = (items: { href: string; label: string }[]) => (IS_STATIC_EXPORT ? items.filter((m) => m.href !== "/stats") : items);
@@ -64,6 +65,7 @@ export function SiteHeader() {
               {m.label}
             </Link>
           ))}
+          <AuthButton />
           <Link href="/test" className={buttonClass("secondary", "h-10 px-5")}>테스트 시작</Link>
         </nav>
 
@@ -93,6 +95,7 @@ export function SiteHeader() {
                   </Link>
                 ))}
               </nav>
+              <AuthButton className="mt-6" />
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>

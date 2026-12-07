@@ -49,6 +49,9 @@ export const COPY = {
 
   // 피드백
   linkCopied: "링크를 복사했어요",
+  signIn: "구글로 로그인",
+  signOut: "로그아웃",
+  signedInFallback: "로그인됨",
   linkCopyFailed: "복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.",
   imageSaved: "이미지를 저장했어요",
   imageFailed: "이미지를 만들지 못했어요. 다시 시도해 주세요.",
