@@ -1,0 +1,18 @@
+{
+  "questionSetVersion": "qs-v1",
+  "activeFrom": "2026-12-07",
+  "questions": [
+    { "id": "q01", "order": 1, "axis": "EI", "text": "기다리던 주말, 에너지를 채우는 방법은?", "options": [{ "key": "A", "label": "친구들과 약속을 잡아 밖에서 논다", "pole": "E" }, { "key": "B", "label": "집에서 혼자 좋아하는 걸 하며 쉰다", "pole": "I" }], "illustration": "/images/q/q01.svg" },
+    { "id": "q02", "order": 2, "axis": "SN", "text": "여행에서 가장 오래 기억에 남는 건?", "options": [{ "key": "A", "label": "먹었던 음식 맛, 풍경 같은 구체적인 장면", "pole": "S" }, { "key": "B", "label": "그곳의 분위기와 그때 떠오른 생각들", "pole": "N" }], "illustration": "/images/q/q02.svg" },
+    { "id": "q03", "order": 3, "axis": "TF", "text": "친구가 고민을 털어놓을 때 나는?", "options": [{ "key": "A", "label": "해결 방법을 같이 찾아 준다", "pole": "T" }, { "key": "B", "label": "먼저 마음을 충분히 들어 주고 공감한다", "pole": "F" }], "illustration": "/images/q/q03.svg" },
+    { "id": "q04", "order": 4, "axis": "JP", "text": "여행 계획을 세울 때 나는?", "options": [{ "key": "A", "label": "시간대별 일정과 예약을 미리 정해 둔다", "pole": "J" }, { "key": "B", "label": "큰 틀만 정하고 현지에서 끌리는 대로", "pole": "P" }], "illustration": "/images/q/q04.svg" },
+    { "id": "q05", "order": 5, "axis": "EI", "text": "처음 가는 모임에 도착했을 때 나는?", "options": [{ "key": "A", "label": "아는 사람 곁에서 분위기를 먼저 살핀다", "pole": "I" }, { "key": "B", "label": "처음 보는 사람에게도 먼저 말을 건다", "pole": "E" }], "illustration": "/images/q/q05.svg" },
+    { "id": "q06", "order": 6, "axis": "SN", "text": "새로운 아이디어를 들으면 먼저 드는 생각은?", "options": [{ "key": "A", "label": "\"이게 나중에 어떻게 발전할까?\"", "pole": "N" }, { "key": "B", "label": "\"지금 당장 실제로 쓸 수 있을까?\"", "pole": "S" }], "illustration": "/images/q/q06.svg" },
+    { "id": "q07", "order": 7, "axis": "TF", "text": "팀 프로젝트에서 의견이 갈리면?", "options": [{ "key": "A", "label": "모두가 납득하고 기분 상하지 않는 안을 찾는다", "pole": "F" }, { "key": "B", "label": "근거와 효율을 따져 더 나은 안을 고른다", "pole": "T" }], "illustration": "/images/q/q07.svg" },
+    { "id": "q08", "order": 8, "axis": "JP", "text": "마감이 일주일 남은 과제가 생기면?", "options": [{ "key": "A", "label": "마감 직전에 몰입해서 한 번에 끝낸다", "pole": "P" }, { "key": "B", "label": "미리 나눠서 조금씩 끝내 둔다", "pole": "J" }], "illustration": "/images/q/q08.svg" },
+    { "id": "q09", "order": 9, "axis": "EI", "text": "생각을 정리할 때 나는?", "options": [{ "key": "A", "label": "누군가와 이야기하다 보면 정리된다", "pole": "E" }, { "key": "B", "label": "혼자 곰곰이 생각하거나 적어 봐야 정리된다", "pole": "I" }], "illustration": "/images/q/q09.svg" },
+    { "id": "q10", "order": 10, "axis": "SN", "text": "처음 해 보는 요리를 할 때 나는?", "options": [{ "key": "A", "label": "레시피의 계량과 순서를 그대로 따른다", "pole": "S" }, { "key": "B", "label": "레시피는 참고만, 내 방식대로 응용한다", "pole": "N" }], "illustration": "/images/q/q10.svg" },
+    { "id": "q11", "order": 11, "axis": "TF", "text": "더 듣고 싶은 칭찬은?", "options": [{ "key": "A", "label": "\"네 판단은 정말 정확하고 논리적이야\"", "pole": "T" }, { "key": "B", "label": "\"네 덕분에 다들 힘이 났어\"", "pole": "F" }], "illustration": "/images/q/q11.svg" },
+    { "id": "q12", "order": 12, "axis": "JP", "text": "약속이 갑자기 취소되면?", "options": [{ "key": "A", "label": "생긴 자유 시간을 즉흥적으로 즐긴다", "pole": "P" }, { "key": "B", "label": "아쉽지만 다른 할 일로 계획을 다시 짠다", "pole": "J" }], "illustration": "/images/q/q12.svg" }
+  ]
+}

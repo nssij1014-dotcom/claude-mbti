@@ -1,0 +1,424 @@
+{
+  "id": "3481f9e8-a852-449f-a51e-c3e7773f4aed",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.axis_stats": {
+      "name": "axis_stats",
+      "schema": "",
+      "columns": {
+        "period": {
+          "name": "period",
+          "type": "varchar(8)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "axis": {
+          "name": "axis",
+          "type": "char(2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "first_pole_count": {
+          "name": "first_pole_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "second_pole_count": {
+          "name": "second_pole_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "axis_stats_period_axis_pk": {
+          "name": "axis_stats_period_axis_pk",
+          "columns": [
+            "period",
+            "axis"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.share_events": {
+      "name": "share_events",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "share_id": {
+          "name": "share_id",
+          "type": "char(8)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "action": {
+          "name": "action",
+          "type": "varchar(16)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "channel": {
+          "name": "channel",
+          "type": "varchar(16)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "share_events_share_id_test_results_share_id_fk": {
+          "name": "share_events_share_id_test_results_share_id_fk",
+          "tableFrom": "share_events",
+          "tableTo": "test_results",
+          "columnsFrom": [
+            "share_id"
+          ],
+          "columnsTo": [
+            "share_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.test_results": {
+      "name": "test_results",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "share_id": {
+          "name": "share_id",
+          "type": "char(8)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "anon_id": {
+          "name": "anon_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "question_set_version": {
+          "name": "question_set_version",
+          "type": "varchar(16)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "answers": {
+          "name": "answers",
+          "type": "char(12)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "type_code": {
+          "name": "type_code",
+          "type": "char(4)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "score_e": {
+          "name": "score_e",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "score_s": {
+          "name": "score_s",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "score_t": {
+          "name": "score_t",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "score_j": {
+          "name": "score_j",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "duration_ms": {
+          "name": "duration_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "counted": {
+          "name": "counted",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "exclude_reason": {
+          "name": "exclude_reason",
+          "type": "varchar(32)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ref_share_id": {
+          "name": "ref_share_id",
+          "type": "char(8)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ref_channel": {
+          "name": "ref_channel",
+          "type": "varchar(16)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ip_hash": {
+          "name": "ip_hash",
+          "type": "char(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "device_class": {
+          "name": "device_class",
+          "type": "varchar(8)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "in_app": {
+          "name": "in_app",
+          "type": "varchar(16)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "deleted_at": {
+          "name": "deleted_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "test_results_anon_id_idx": {
+          "name": "test_results_anon_id_idx",
+          "columns": [
+            {
+              "expression": "anon_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "test_results_type_code_idx": {
+          "name": "test_results_type_code_idx",
+          "columns": [
+            {
+              "expression": "type_code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "test_results_created_at_idx": {
+          "name": "test_results_created_at_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "test_results_ip_hash_idx": {
+          "name": "test_results_ip_hash_idx",
+          "columns": [
+            {
+              "expression": "ip_hash",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "test_results_ref_share_id_test_results_share_id_fk": {
+          "name": "test_results_ref_share_id_test_results_share_id_fk",
+          "tableFrom": "test_results",
+          "tableTo": "test_results",
+          "columnsFrom": [
+            "ref_share_id"
+          ],
+          "columnsTo": [
+            "share_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "test_results_share_id_unique": {
+          "name": "test_results_share_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "share_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "share_id_format": {
+          "name": "share_id_format",
+          "value": "\"test_results\".\"share_id\" ~ '^[A-Za-z0-9]{8}$'"
+        },
+        "answers_format": {
+          "name": "answers_format",
+          "value": "\"test_results\".\"answers\" ~ '^[AB]{12}$'"
+        },
+        "type_code_valid": {
+          "name": "type_code_valid",
+          "value": "\"test_results\".\"type_code\" ~ '^[EI][SN][TF][JP]$'"
+        },
+        "scores_range": {
+          "name": "scores_range",
+          "value": "\"test_results\".\"score_e\" BETWEEN 0 AND 3 AND \"test_results\".\"score_s\" BETWEEN 0 AND 3 AND \"test_results\".\"score_t\" BETWEEN 0 AND 3 AND \"test_results\".\"score_j\" BETWEEN 0 AND 3"
+        },
+        "duration_range": {
+          "name": "duration_range",
+          "value": "\"test_results\".\"duration_ms\" IS NULL OR \"test_results\".\"duration_ms\" BETWEEN 0 AND 3600000"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.type_stats": {
+      "name": "type_stats",
+      "schema": "",
+      "columns": {
+        "period": {
+          "name": "period",
+          "type": "varchar(8)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "type_code": {
+          "name": "type_code",
+          "type": "char(4)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "count": {
+          "name": "count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ratio": {
+          "name": "ratio",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rank": {
+          "name": "rank",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "type_stats_period_type_code_pk": {
+          "name": "type_stats_period_type_code_pk",
+          "columns": [
+            "period",
+            "type_code"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
