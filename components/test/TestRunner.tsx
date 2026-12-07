@@ -14,6 +14,7 @@ import { clearPending, clearReferral, getAnonId, getReferral, saveLastResult, sa
 import { AUTO_ADVANCE_MS, CALC_MAX_MS, CALC_MIN_MS, EVENTS, STORAGE_KEYS } from "@/lib/constants";
 import { CURRENT_QUESTION_SET_VERSION, currentQuestionSet } from "@/lib/content-client";
 import { COPY } from "@/lib/copy";
+import { IS_STATIC_EXPORT, withBase } from "@/lib/deploy";
 import { safeStorage } from "@/lib/storage";
 import { submitResult } from "@/lib/submit";
 import {
@@ -25,11 +26,13 @@ import { ProgressBar } from "./ProgressBar";
 
 // 번들 예산(PRD 5.8): 실패 시 화면과 모달은 필요할 때만 불러온다.
 const PendingResult = dynamic(() => import("./PendingResult").then((m) => m.PendingResult));
+const StaticResult = dynamic(() => import("./StaticResult").then((m) => m.StaticResult));
 const ResumeDialog = dynamic(() => import("./ResumeDialog").then((m) => m.ResumeDialog));
 const ExitConfirm = dynamic(() => import("./ExitConfirm").then((m) => m.ExitConfirm));
 
 const questions = [...currentQuestionSet.questions].sort((a, b) => a.order - b.order);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const TEST_PATH = IS_STATIC_EXPORT ? "/test/" : "/test";
 
 type Phase = "loading" | "question" | "calculating" | "local-result";
 type Anim = { dir: "fwd" | "back"; stage: "leave" | "enter" } | null;
@@ -65,7 +68,8 @@ export function TestRunner() {
   const index = Number.isInteger(qParam) && qParam >= 1 ? Math.min(qParam - 1, maxIndex) : 0;
   const question = questions[index]!;
 
-  const urlFor = useCallback((n: number) => `/test?q=${n}${fromShare ? "&ref=share" : ""}`, [fromShare]);
+  // history API는 basePath·trailingSlash를 붙여 주지 않는다 (GitHub Pages 정적 빌드)
+  const urlFor = useCallback((n: number) => withBase(`${TEST_PATH}?q=${n}${fromShare ? "&ref=share" : ""}`), [fromShare]);
   const pushQ = useCallback((n: number) => {
     window.history.pushState(null, "", urlFor(n));
     depthRef.current += 1;
@@ -210,6 +214,15 @@ export function TestRunner() {
     };
     track(EVENTS.testComplete, { type_code: local.typeCode, ref: ref ? "share" : "direct" });
 
+    // 정적 배포(GitHub Pages)에는 결과 저장 API가 없으므로 로컬 판정 결과를 바로 보여 준다.
+    if (IS_STATIC_EXPORT) {
+      await sleep(CALC_MIN_MS);
+      clearProgress();
+      setLocalResult({ typeCode: local.typeCode, scores: local.scores, request });
+      setPhase("local-result");
+      return;
+    }
+
     const started = Date.now();
     const outcome = await submitResult(request, local.typeCode, CALC_MAX_MS - 200);
     const wait = CALC_MIN_MS - (Date.now() - started);
@@ -296,6 +309,19 @@ export function TestRunner() {
   };
 
   if (phase === "calculating") return <CalculatingView />;
+  if (phase === "local-result" && localResult && IS_STATIC_EXPORT) {
+    return (
+      <StaticResult
+        typeCode={localResult.typeCode}
+        scores={localResult.scores}
+        onRetake={() => {
+          setLocalResult(null);
+          beginFresh();
+          window.scrollTo(0, 0);
+        }}
+      />
+    );
+  }
   if (phase === "local-result" && localResult) {
     return (
       <PendingResult
@@ -356,7 +382,7 @@ export function TestRunner() {
         ) : (
           <div key={index} className={cn("flex flex-1 flex-col", animClass)}>
             <div className="flex flex-col items-center pt-6 [@media(max-height:500px)]:hidden">
-              <img src={question.illustration} alt="" width={160} height={160} className="size-40 lg:size-[200px]" />
+              <img src={withBase(question.illustration)} alt="" width={160} height={160} className="size-40 lg:size-[200px]" />
             </div>
             <div className="relative mt-6">
               <p className="text-label font-semibold text-primary">

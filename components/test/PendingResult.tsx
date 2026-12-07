@@ -4,14 +4,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Scores } from "@core/judge";
 import type { SubmitResultRequest } from "@core/schemas/api";
-import type { TypeProfile } from "@core/schemas/content";
 import type { TypeCode } from "@core/types";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ResultView, type PendingState } from "@/components/result/ResultView";
-import type { MatchInfo } from "@/components/result/TypeSections";
+import { useTypeProfile } from "@/components/result/use-type-profile";
 import { RETRY_DELAYS_MS } from "@/lib/constants";
-import { loadTypeProfile } from "@/lib/content-client";
 import { submitResult } from "@/lib/submit";
 
 export function PendingResult({
@@ -25,18 +23,9 @@ export function PendingResult({
   request: SubmitResultRequest;
   onSaved: (shareId: string, typeCode: TypeCode) => void;
 }) {
-  const [profile, setProfile] = useState<TypeProfile | null>(null);
-  const [matches, setMatches] = useState<MatchInfo[]>([]);
+  const { profile, matches } = useTypeProfile(typeCode);
   const [status, setStatus] = useState<"retrying" | "failed">("retrying");
   const runId = useRef(0);
-
-  useEffect(() => {
-    loadTypeProfile(typeCode).then(async (p) => {
-      setProfile(p);
-      const others = await Promise.all(p.goodMatches.map((m) => loadTypeProfile(m.code)));
-      setMatches(p.goodMatches.map((m, i) => ({ code: m.code, nickname: others[i]!.nickname, reason: m.reason })));
-    });
-  }, [typeCode]);
 
   const run = useCallback(async () => {
     const id = ++runId.current;

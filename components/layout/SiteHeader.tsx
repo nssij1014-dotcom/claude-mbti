@@ -7,20 +7,24 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { cn } from "@/components/ui/cn";
+import { IS_STATIC_EXPORT } from "@/lib/deploy";
 
-const MENU = [
+// 정적 배포에는 통계 페이지가 없다.
+const withoutStats = (items: { href: string; label: string }[]) => (IS_STATIC_EXPORT ? items.filter((m) => m.href !== "/stats") : items);
+
+const MENU = withoutStats([
   { href: "/types", label: "유형 소개" },
   { href: "/stats", label: "통계" },
   { href: "/about", label: "이용 안내" },
-];
+]);
 
-const PANEL = [
+const PANEL = withoutStats([
   { href: "/test", label: "테스트 시작" },
   { href: "/types", label: "16유형 소개" },
   { href: "/stats", label: "유형 분포 통계" },
   { href: "/about", label: "이용 안내" },
   { href: "/privacy", label: "개인정보 처리 안내" },
-];
+]);
 
 export function Logo() {
   return (

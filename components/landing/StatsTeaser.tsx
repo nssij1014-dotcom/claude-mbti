@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { formatRatio } from "@core/stats";
 import { COPY } from "@/lib/copy";
+import { IS_STATIC_EXPORT } from "@/lib/deploy";
 import { useStats } from "@/lib/use-stats";
 
 function useCountUp(target: number) {
@@ -24,7 +25,12 @@ function useCountUp(target: number) {
   return n;
 }
 
+// 정적 배포에는 통계 API가 없으므로 참여 수·TOP3를 그리지 않는다.
 export function ParticipantsChip() {
+  return IS_STATIC_EXPORT ? null : <ParticipantsChipInner />;
+}
+
+function ParticipantsChipInner() {
   const state = useStats("all");
   if (state.status === "loading") return <span className="skeleton inline-block h-7 w-32 rounded-[14px]" aria-hidden="true" />;
   if (state.status === "error" || !state.data.minSampleMet) return null;
@@ -42,7 +48,11 @@ function Count({ total }: { total: number }) {
   );
 }
 
-export function TopTypes({ nicknames }: { nicknames: Record<string, string> }) {
+export function TopTypes(props: { nicknames: Record<string, string> }) {
+  return IS_STATIC_EXPORT ? null : <TopTypesInner {...props} />;
+}
+
+function TopTypesInner({ nicknames }: { nicknames: Record<string, string> }) {
   const state = useStats("all");
   if (state.status === "error") return null;
   return (

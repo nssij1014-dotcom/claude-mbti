@@ -11,6 +11,7 @@ import { trackOnce } from "@/lib/analytics";
 import { getLastResult, type LastResult } from "@/lib/client-state";
 import { EVENTS } from "@/lib/constants";
 import { COPY } from "@/lib/copy";
+import { IS_STATIC_EXPORT } from "@/lib/deploy";
 import { answeredCount, clearProgress, firstUnanswered, hydrateProgress, isResumable, useTestStore } from "@/stores/test-store";
 
 export function HeroCta({ nicknames }: { nicknames: Record<string, string> }) {
@@ -21,7 +22,7 @@ export function HeroCta({ nicknames }: { nicknames: Record<string, string> }) {
 
   useEffect(() => {
     trackOnce("landing_view", EVENTS.landingView);
-    setLast(getLastResult());
+    if (!IS_STATIC_EXPORT) setLast(getLastResult()); // 정적 배포에는 결과 페이지가 없다
     void hydrateProgress();
   }, []);
 

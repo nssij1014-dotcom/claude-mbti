@@ -14,6 +14,7 @@ import { track } from "@/lib/analytics";
 import { clearReferral, getLastResult, getReferral, type LastResult, type Referral } from "@/lib/client-state";
 import { EVENTS } from "@/lib/constants";
 import { COPY } from "@/lib/copy";
+import { IS_STATIC_EXPORT } from "@/lib/deploy";
 import { clearProgress } from "@/stores/test-store";
 import { AxisBreakdown } from "./AxisBreakdown";
 import { DeleteRequest } from "./DeleteRequest";
@@ -34,13 +35,15 @@ type Props = {
   mode: "owner" | "friend";
   pending?: PendingState;
   animate?: boolean;
+  /** 결과가 /test 화면 안에서 그려질 때(정적 배포) 테스트 상태를 직접 초기화한다. 같은 경로로 push 하면 화면이 바뀌지 않는다. */
+  onRetake?: () => void;
 };
 
 export function ResultView(props: Props) {
   return props.mode === "friend" ? <FriendView {...props} /> : <OwnerView {...props} />;
 }
 
-function OwnerView({ profile, scores, shareId, matches, pending, animate }: Props) {
+function OwnerView({ profile, scores, shareId, matches, pending, animate, onRetake }: Props) {
   const router = useRouter();
   const actionsRef = useRef<HTMLDivElement>(null);
   const [saveOpen, setSaveOpen] = useState(false);
@@ -57,10 +60,12 @@ function OwnerView({ profile, scores, shareId, matches, pending, animate }: Prop
     track(EVENTS.retake);
     clearProgress();
     clearReferral();
-    router.push("/test");
+    if (onRetake) onRetake();
+    else router.push("/test");
   };
 
-  const actions = (
+  // 정적 배포에는 공유 링크·이미지 API가 없으므로 저장·공유 버튼을 두지 않는다.
+  const actions = IS_STATIC_EXPORT ? null : (
     <>
       <Button className="max-lg:flex-1 lg:w-full" disabled={disabled} onClick={() => setSaveOpen(true)}>이미지 저장</Button>
       <Button variant="secondary" className="h-14 max-lg:flex-1 lg:h-[52px] lg:w-full" disabled={disabled} onClick={share}>공유하기</Button>
@@ -84,7 +89,7 @@ function OwnerView({ profile, scores, shareId, matches, pending, animate }: Prop
             )}
           </InfoBanner>
         )}
-        <div ref={actionsRef} className="mt-4 flex gap-3 max-[359px]:flex-col lg:flex-col">{actions}</div>
+        {actions && <div ref={actionsRef} className="mt-4 flex gap-3 max-[359px]:flex-col lg:flex-col">{actions}</div>}
         {friendRef && (
           <Link href={`/result/${friendRef.shareId}`} className="mt-3 inline-flex h-11 items-center text-label font-semibold text-primary hover:underline">
             {friendRef.typeCode ? `친구(${friendRef.typeCode})의 결과 보기 >` : "친구의 결과 보기 >"}
@@ -106,7 +111,7 @@ function OwnerView({ profile, scores, shareId, matches, pending, animate }: Prop
         </div>
       </div>
 
-      <StickyBar anchorRef={actionsRef}>{actions}</StickyBar>
+      {actions && <StickyBar anchorRef={actionsRef}>{actions}</StickyBar>}
       {shareId && <SaveImageSheet open={saveOpen} onOpenChange={setSaveOpen} shareId={shareId} typeCode={profile.code} />}
       {sheet}
     </div>

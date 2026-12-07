@@ -30,6 +30,7 @@ PRD와 다르게 정한 것(이유):
 - 결과 이미지는 Edge가 아닌 Node 런타임: 결과 조회가 Node DB 드라이버에 의존한다. 캐시 헤더로 같은 효과를 낸다.
 - 선택지는 Radix RadioGroup 대신 자체 radiogroup(`components/test/ChoiceGroup.tsx`): Radix는 화살표 키로 선택까지 해 버려 자동 다음 문항 이동과 충돌한다. PRD 5.7의 "화살표는 포커스 이동, Space/Enter로 선택"을 따른다.
 - 브라우저 코드에서는 zod를 쓰지 않는다(`lib/guards.ts` 경량 검사): zod가 `/test` 번들 예산을 넘긴다. 서버 입력 검증은 zod 그대로.
+- GitHub Pages에 정적 버전을 추가로 배포한다(`.github/workflows/deploy-pages.yml`, main 푸시 시): 서버 없이 테스트·결과·유형 소개를 볼 수 있게 하기 위함. `npm run build:static`이 서버 전용 라우트(`app/api`, `middleware.ts`, `/result`, `/stats`, 유형 OG 이미지)를 뺀 사본을 빌드하므로 결과 저장·공유 링크·통계·결과 이미지는 없다. 클라이언트 분기는 `lib/deploy.ts`의 `IS_STATIC_EXPORT`로만 하고, `<img src>`·history API 경로는 `withBase()`로 basePath를 붙인다. 전체 기능 배포는 Vercel 그대로.
 
 인증·회원 기능은 없다. 로그인, 이메일, 이름 입력 UI나 테이블을 만들지 않는다. (PRD 1.5)
 
@@ -40,6 +41,7 @@ PRD와 다르게 정한 것(이유):
 ```bash
 npm run dev            # 개발 서버 (DB: DATABASE_URL 없으면 .data/pglite)
 npm run build && npm start
+npm run build:static   # GitHub Pages용 정적 빌드 → out/ (PAGES_BASE_PATH=/claude-mbti, 개발 서버를 켜 둔 채로 가능)
 npm run lint && npm run typecheck
 npm test               # Vitest: 판정·통계·콘텐츠 스키마·토큰 대비
 npm run test:e2e       # Playwright(설치된 Chrome 사용, 포트 3200, .data/e2e). 먼저 npm run build

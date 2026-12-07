@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import type { TypeProfile } from "@core/schemas/content";
 import { cn } from "@/components/ui/cn";
+import { withBase } from "@/lib/deploy";
 import { GROUP_LABELS } from "@/lib/groups";
 
 export function themeVars(profile: TypeProfile): CSSProperties {
@@ -46,7 +47,7 @@ export function ResultCard({
       </h1>
       {!compact && <p aria-hidden="true" className="mt-1 text-h2 font-bold lg:text-h2-lg">{profile.nickname}</p>}
       <img
-        src={profile.illustration.src}
+        src={withBase(profile.illustration.src)}
         alt={profile.illustration.alt}
         width={compact ? 140 : 200}
         height={compact ? 140 : 200}

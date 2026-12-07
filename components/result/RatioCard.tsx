@@ -5,9 +5,15 @@ import Link from "next/link";
 import type { TypeCode } from "@core/types";
 import { formatRatio } from "@core/stats";
 import { COPY } from "@/lib/copy";
+import { IS_STATIC_EXPORT } from "@/lib/deploy";
 import { useStats } from "@/lib/use-stats";
 
-export function RatioCard({ code }: { code: TypeCode }) {
+// 정적 배포에는 통계 API가 없다.
+export function RatioCard(props: { code: TypeCode }) {
+  return IS_STATIC_EXPORT ? null : <RatioCardInner {...props} />;
+}
+
+function RatioCardInner({ code }: { code: TypeCode }) {
   const state = useStats("all");
   if (state.status === "error") return null;
 
