@@ -1,4 +1,5 @@
-// GitHub Pages용 정적 빌드. 정적 호스팅에서 동작할 수 없는 서버 전용 라우트를 뺀 사본을
+// GitHub Pages용 정적 빌드. 정적 호스팅에서 동작할 수 없는 서버 전용 라우트를 빼고
+// 정적 빌드 전용 라우트(static-export/app, 예: 미리 만드는 결과 이미지)를 더한 사본을
 // 임시 폴더에 만들어 `output: "export"`로 빌드하고, 결과물을 out/ 으로 가져온다.
 // 작업 트리는 건드리지 않으므로 개발 서버를 켜 둔 채로 실행해도 된다.
 //   PAGES_BASE_PATH=/claude-mbti npm run build:static
@@ -31,6 +32,7 @@ try {
   // 의존성은 다시 설치하지 않고 원본을 연결한다.
   symlinkSync(path.join(root, "node_modules"), path.join(work, "node_modules"), "junction");
   for (const rel of SERVER_ONLY) rmSync(path.join(work, rel), { recursive: true, force: true });
+  cpSync(path.join(root, "static-export", "app"), path.join(work, "app"), { recursive: true });
 
   const result = spawnSync("npx", ["next", "build"], {
     cwd: work,

@@ -1,6 +1,7 @@
 "use client";
 // 결과 이미지 저장 (PRD F-08, 4.4, S-06).
 // 일반 브라우저: <a download> / iOS Safari: Web Share(files) / 인앱·미지원: 미리보기 + 길게 눌러 저장 안내
+// 이미지 주소는 share.ts의 resultImageUrl: 서버 배포는 /api/og/{shareId}, GitHub Pages는 빌드 때 만든 유형별 PNG.
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { useEffect, useState } from "react";
@@ -14,7 +15,7 @@ import { track } from "@/lib/analytics";
 import { EVENTS } from "@/lib/constants";
 import { COPY } from "@/lib/copy";
 import { detectInApp, isIOS } from "@/lib/ua";
-import { postShareEvent } from "./share";
+import { postShareEvent, resultImageUrl } from "./share";
 
 const FORMATS: { id: ImageFormat; label: string; ratio: string; aspect: string }[] = [
   { id: "feed", label: "피드", ratio: "4:5", aspect: "aspect-[4/5]" },
@@ -33,7 +34,18 @@ async function fetchImage(url: string, timeoutMs = 8000): Promise<Blob> {
   }
 }
 
-export function SaveImageSheet({ open, onOpenChange, shareId, typeCode }: { open: boolean; onOpenChange: (o: boolean) => void; shareId: string; typeCode: TypeCode }) {
+export function SaveImageSheet({
+  open,
+  onOpenChange,
+  shareId,
+  typeCode,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  /** 정적 배포처럼 저장된 결과가 없으면 null */
+  shareId: string | null;
+  typeCode: TypeCode;
+}) {
   const [format, setFormat] = useState<ImageFormat>("feed");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -46,7 +58,7 @@ export function SaveImageSheet({ open, onOpenChange, shareId, typeCode }: { open
     if (preview) URL.revokeObjectURL(preview);
   }, [preview]);
 
-  const src = (f: ImageFormat) => `/api/og/${shareId}?format=${f}`;
+  const src = (f: ImageFormat) => resultImageUrl({ shareId, typeCode }, f);
   const fileName = `typelog-${typeCode}-${format}.png`;
 
   async function save() {

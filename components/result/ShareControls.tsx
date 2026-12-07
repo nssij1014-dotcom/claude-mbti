@@ -11,19 +11,21 @@ import { track } from "@/lib/analytics";
 import { EVENTS } from "@/lib/constants";
 import { COPY } from "@/lib/copy";
 import { kakaoConfigured, loadKakao } from "@/lib/kakao";
-import { postShareEvent, shareUrl } from "./share";
+import { canShare, postShareEvent, resultImageUrl, shareUrl, type ShareTarget } from "./share";
 
 export function useShare(shareId: string | null, profile: TypeProfile) {
   const [sheetOpen, setSheetOpen] = useState(false);
   const text = COPY.shareText(profile.code, profile.nickname);
+  const target: ShareTarget = { shareId, typeCode: profile.code };
+  const enabled = canShare(target);
 
   async function share() {
-    if (!shareId) return;
+    if (!enabled) return;
     if (typeof navigator.share === "function") {
       track(EVENTS.shareClick, { channel: "webshare" });
       postShareEvent(shareId, "share", "webshare");
       try {
-        await navigator.share({ title: "타입로그", text, url: shareUrl(shareId, "webshare") });
+        await navigator.share({ title: "타입로그", text, url: shareUrl(target, "webshare") });
         return;
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
@@ -32,14 +34,15 @@ export function useShare(shareId: string | null, profile: TypeProfile) {
     setSheetOpen(true);
   }
 
-  const sheet = shareId ? <ShareSheet open={sheetOpen} onOpenChange={setSheetOpen} shareId={shareId} profile={profile} text={text} /> : null;
-  return { share, sheet };
+  const sheet = enabled ? <ShareSheet open={sheetOpen} onOpenChange={setSheetOpen} target={target} profile={profile} text={text} /> : null;
+  return { share, sheet, enabled };
 }
 
-function ShareSheet({ open, onOpenChange, shareId, profile, text }: { open: boolean; onOpenChange: (o: boolean) => void; shareId: string; profile: TypeProfile; text: string }) {
+function ShareSheet({ open, onOpenChange, target, profile, text }: { open: boolean; onOpenChange: (o: boolean) => void; target: ShareTarget; profile: TypeProfile; text: string }) {
   const [kakaoReady, setKakaoReady] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const linkUrl = shareUrl(shareId, "link");
+  const { shareId } = target;
+  const linkUrl = shareUrl(target, "link");
 
   useEffect(() => {
     if (!open || !kakaoConfigured) return;
@@ -67,13 +70,13 @@ function ShareSheet({ open, onOpenChange, shareId, profile, text }: { open: bool
     const k = await loadKakao();
     if (!k) return;
     log("kakao");
-    const url = shareUrl(shareId, "kakao");
+    const url = shareUrl(target, "kakao");
     k.Share.sendDefault({
       objectType: "feed",
       content: {
         title: `나는 ${profile.code} · ${profile.nickname}`,
         description: `${profile.tagline} ${COPY.ogSuffix}`,
-        imageUrl: `${window.location.origin}/api/og/${shareId}?format=og`,
+        imageUrl: resultImageUrl(target, "og", true),
         imageWidth: 1200,
         imageHeight: 630,
         link: { mobileWebUrl: url, webUrl: url },
@@ -84,7 +87,7 @@ function ShareSheet({ open, onOpenChange, shareId, profile, text }: { open: bool
 
   function x() {
     log("x");
-    const intent = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl(shareId, "x"))}`;
+    const intent = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl(target, "x"))}`;
     window.open(intent, "_blank", "noopener,noreferrer");
   }
 

@@ -1,6 +1,6 @@
 "use client";
-// 정적 배포(GitHub Pages)의 결과 화면. 저장 API가 없으므로 로컬 판정 결과만 보여 주고
-// 공유 링크·이미지 저장·통계는 노출하지 않는다.
+// 정적 배포(GitHub Pages)의 결과 화면. 저장 API가 없으므로 로컬 판정 결과를 보여 준다.
+// 이미지 저장은 빌드 때 만든 유형별 이미지, 공유는 유형 소개 페이지 링크로 한다. 통계는 노출하지 않는다.
 
 import type { Scores } from "@core/judge";
 import type { TypeCode } from "@core/types";

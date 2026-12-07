@@ -14,7 +14,6 @@ import { track } from "@/lib/analytics";
 import { clearReferral, getLastResult, getReferral, type LastResult, type Referral } from "@/lib/client-state";
 import { EVENTS } from "@/lib/constants";
 import { COPY } from "@/lib/copy";
-import { IS_STATIC_EXPORT } from "@/lib/deploy";
 import { clearProgress } from "@/stores/test-store";
 import { AxisBreakdown } from "./AxisBreakdown";
 import { DeleteRequest } from "./DeleteRequest";
@@ -47,9 +46,9 @@ function OwnerView({ profile, scores, shareId, matches, pending, animate, onReta
   const router = useRouter();
   const actionsRef = useRef<HTMLDivElement>(null);
   const [saveOpen, setSaveOpen] = useState(false);
-  const { share, sheet } = useShare(shareId, profile);
+  const { share, sheet, enabled } = useShare(shareId, profile);
   const [friendRef, setFriendRef] = useState<Referral | null>(null);
-  const disabled = !shareId;
+  const disabled = !enabled;
 
   useEffect(() => {
     const ref = getReferral();
@@ -64,8 +63,8 @@ function OwnerView({ profile, scores, shareId, matches, pending, animate, onReta
     else router.push("/test");
   };
 
-  // 정적 배포에는 공유 링크·이미지 API가 없으므로 저장·공유 버튼을 두지 않는다.
-  const actions = IS_STATIC_EXPORT ? null : (
+  // 정적 배포(GitHub Pages)는 빌드 때 만든 유형별 이미지와 유형 소개 페이지 링크로 저장·공유한다.
+  const actions = (
     <>
       <Button className="max-lg:flex-1 lg:w-full" disabled={disabled} onClick={() => setSaveOpen(true)}>이미지 저장</Button>
       <Button variant="secondary" className="h-14 max-lg:flex-1 lg:h-[52px] lg:w-full" disabled={disabled} onClick={share}>공유하기</Button>
@@ -89,7 +88,7 @@ function OwnerView({ profile, scores, shareId, matches, pending, animate, onReta
             )}
           </InfoBanner>
         )}
-        {actions && <div ref={actionsRef} className="mt-6 flex gap-3 max-[359px]:flex-col lg:flex-col">{actions}</div>}
+        <div ref={actionsRef} className="mt-6 flex gap-3 max-[359px]:flex-col lg:flex-col">{actions}</div>
         {friendRef && (
           <Link href={`/result/${friendRef.shareId}`} className="ink-link mt-4 inline-flex h-11 items-center text-label font-bold">
             {friendRef.typeCode ? `친구(${friendRef.typeCode})의 결과 보기 >` : "친구의 결과 보기 >"}
@@ -111,8 +110,8 @@ function OwnerView({ profile, scores, shareId, matches, pending, animate, onReta
         </div>
       </div>
 
-      {actions && <StickyBar anchorRef={actionsRef}>{actions}</StickyBar>}
-      {shareId && <SaveImageSheet open={saveOpen} onOpenChange={setSaveOpen} shareId={shareId} typeCode={profile.code} />}
+      <StickyBar anchorRef={actionsRef}>{actions}</StickyBar>
+      {enabled && <SaveImageSheet open={saveOpen} onOpenChange={setSaveOpen} shareId={shareId} typeCode={profile.code} />}
       {sheet}
     </div>
   );
