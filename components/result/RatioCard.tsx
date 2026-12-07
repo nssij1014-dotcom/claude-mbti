@@ -18,12 +18,12 @@ function RatioCardInner({ code }: { code: TypeCode }) {
   if (state.status === "error") return null;
 
   return (
-    <section aria-labelledby="ratio-title" className="rounded-card bg-bg-subtle p-5 lg:p-6">
+    <section aria-labelledby="ratio-title" className="border-y border-fg py-6">
       <h2 id="ratio-title" className="sr-only">내 유형 비율</h2>
       {state.status === "loading" ? (
         <div aria-hidden="true" className="flex flex-col gap-2">
-          <div className="skeleton h-6 w-3/4 rounded" />
-          <div className="skeleton h-4 w-1/3 rounded" />
+          <div className="skeleton h-7 w-3/4" />
+          <div className="skeleton h-4 w-1/3" />
         </div>
       ) : !state.data.minSampleMet ? (
         <p className="text-body">
@@ -35,15 +35,15 @@ function RatioCardInner({ code }: { code: TypeCode }) {
           if (!mine) return null;
           return (
             <>
-              <p className="text-h3 font-semibold lg:text-h3-lg">
-                전체 참여자 중 <strong className="text-primary">{formatRatio(mine.ratio)}</strong>가 {code}예요
+              <p className="text-h2 font-extrabold lg:text-h2-lg">
+                전체 참여자 중 <span className="bg-accent px-1">{formatRatio(mine.ratio)}</span>가 {code}예요
               </p>
               <p className="mt-1 text-caption text-fg-muted">16개 유형 중 {mine.rank}위</p>
             </>
           );
         })()
       )}
-      <Link href="/stats" className="mt-3 inline-flex h-11 items-center text-label font-semibold text-primary hover:underline">
+      <Link href="/stats" className="ink-link mt-3 inline-flex h-11 items-center text-label font-bold">
         전체 유형 분포 보기 &gt;
       </Link>
     </section>

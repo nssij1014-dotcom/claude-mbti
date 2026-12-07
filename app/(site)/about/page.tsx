@@ -45,7 +45,7 @@ export default function AboutPage() {
       <section id="contact">
         <h2>문의</h2>
         <p>
-          서비스 관련 문의는 <a className="font-semibold text-primary underline" href={`mailto:${CONTACT}`}>{CONTACT}</a>로 보내 주세요.
+          서비스 관련 문의는 <a className="ink-link font-bold" href={`mailto:${CONTACT}`}>{CONTACT}</a>로 보내 주세요.
         </p>
       </section>
     </DocPage>

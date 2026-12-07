@@ -28,13 +28,13 @@ const PANEL = withoutStats([
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2 text-[19px] font-extrabold tracking-tight" aria-label="TypeLog 홈">
+    <Link href="/" className="flex items-center gap-2.5 text-[20px] font-black tracking-[-0.04em]" aria-label="TypeLog 홈">
       <svg viewBox="0 0 28 28" className="size-7" aria-hidden="true">
-        <rect width="28" height="28" rx="8" className="fill-primary" />
-        <circle cx="10" cy="10" r="3.5" fill="#fff" />
-        <rect x="15.5" y="6.5" width="7" height="7" rx="1.5" fill="#fff" />
-        <path d="M10 15.5l4 6.5H6z" fill="#fff" />
-        <path d="M19 22c-3-2-4.5-3.5-4.5-5a2 2 0 0 1 4.5-.8 2 2 0 0 1 4.5.8c0 1.5-1.5 3-4.5 5z" fill="#fff" />
+        <rect width="28" height="28" rx="4" className="fill-accent" />
+        <circle cx="10" cy="10" r="3.5" className="fill-fg" />
+        <rect x="15.5" y="6.5" width="7" height="7" rx="1" className="fill-fg" />
+        <path d="M10 15.5l4 6.5H6z" className="fill-fg" />
+        <path d="M19 22c-3-2-4.5-3.5-4.5-5a2 2 0 0 1 4.5-.8 2 2 0 0 1 4.5.8c0 1.5-1.5 3-4.5 5z" className="fill-fg" />
       </svg>
       TypeLog
     </Link>
@@ -47,21 +47,24 @@ export function SiteHeader() {
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/60 bg-bg/95 backdrop-blur">
-      <div className="container-wide page-x flex h-14 items-center justify-between md:h-16">
+    <header className="sticky top-0 z-40 border-b border-fg bg-bg">
+      <div className="container-wide page-x flex h-16 items-center justify-between md:h-[72px]">
         <Logo />
-        <nav aria-label="주 메뉴" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="주 메뉴" className="hidden items-center gap-8 md:flex">
           {MENU.map((m) => (
             <Link
               key={m.href}
               href={m.href}
               aria-current={pathname.startsWith(m.href) ? "page" : undefined}
-              className={cn("text-label font-semibold hover:underline", pathname.startsWith(m.href) && "text-primary")}
+              className={cn(
+                "text-label font-bold underline-offset-[6px] hover:underline",
+                pathname.startsWith(m.href) && "underline decoration-2",
+              )}
             >
               {m.label}
             </Link>
           ))}
-          <Link href="/test" className={buttonClass("secondary", "h-10")}>테스트 시작</Link>
+          <Link href="/test" className={buttonClass("secondary", "h-10 px-5")}>테스트 시작</Link>
         </nav>
 
         <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -71,10 +74,11 @@ export function SiteHeader() {
             </svg>
           </Dialog.Trigger>
           <Dialog.Portal>
-            <Dialog.Overlay className="anim-fade fixed inset-0 z-50 bg-black/40" />
-            <Dialog.Content className="anim-panel fixed inset-y-0 right-0 z-50 flex w-4/5 max-w-[320px] flex-col bg-bg p-5 shadow-xl outline-none">
+            <Dialog.Overlay className="anim-fade fixed inset-0 z-50 bg-fg/40" />
+            <Dialog.Content className="anim-panel fixed inset-y-0 right-0 z-50 flex w-[85%] max-w-[360px] flex-col border-l-2 border-fg bg-bg px-6 pb-6 pt-3 outline-none">
               <div className="flex items-center justify-between">
-                <Dialog.Title className="text-h3 font-semibold">메뉴</Dialog.Title>
+                <Dialog.Title className="sr-only">메뉴</Dialog.Title>
+                <Logo />
                 <Dialog.Close className="-mr-3 grid size-12 place-items-center" aria-label="메뉴 닫기">
                   <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true">
                     <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -82,9 +86,9 @@ export function SiteHeader() {
                 </Dialog.Close>
               </div>
               <Dialog.Description className="sr-only">사이트 메뉴</Dialog.Description>
-              <nav aria-label="모바일 메뉴" className="mt-4 flex flex-col">
+              <nav aria-label="모바일 메뉴" className="mt-10 flex flex-col">
                 {PANEL.map((m) => (
-                  <Link key={m.href} href={m.href} className="flex h-12 items-center border-b border-line text-body font-semibold">
+                  <Link key={m.href} href={m.href} className="flex min-h-14 items-center border-b border-line text-h2 font-extrabold tracking-[-0.025em]">
                     {m.label}
                   </Link>
                 ))}

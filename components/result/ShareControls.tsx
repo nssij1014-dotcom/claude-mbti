@@ -123,7 +123,7 @@ function ShareSheet({ open, onOpenChange, shareId, profile, text }: { open: bool
           readOnly
           value={linkUrl}
           onFocus={(e) => e.currentTarget.select()}
-          className="h-12 min-w-0 flex-1 rounded-btn border-[1.5px] border-line-strong px-3 text-body"
+          className="h-12 min-w-0 flex-1 rounded-btn border-[1.5px] border-fg/30 bg-transparent px-4 text-body focus:border-fg"
         />
         <Button variant="secondary" onClick={copy}>복사</Button>
       </div>

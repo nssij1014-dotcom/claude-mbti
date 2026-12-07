@@ -343,67 +343,73 @@ export function TestRunner() {
   return (
     <div className="flex min-h-dvh flex-col">
       {!online && (
-        <div role="status" className="bg-fg px-5 py-2 text-center text-label text-white">
+        <div role="status" className="bg-fg px-5 py-2 text-center text-label font-semibold text-bg">
           {COPY.offline}
         </div>
       )}
       <header className="sticky top-0 z-30 bg-bg">
-        <div className="container-test page-x relative flex h-14 items-center justify-between">
-          <button type="button" onClick={goBack} className="-ml-2 flex h-11 items-center gap-1 px-2 text-label font-semibold" disabled={phase === "loading"}>
+        <div className="container-test page-x relative flex h-16 items-center justify-between">
+          <button type="button" onClick={goBack} className="-ml-2 flex h-11 items-center gap-1 rounded-full px-2 text-label font-bold transition-colors hover:bg-bg-subtle" disabled={phase === "loading"}>
             <svg viewBox="0 0 20 20" className="size-5" aria-hidden="true">
               <path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             {index === 0 ? "나가기" : "이전"}
           </button>
-          <p className="absolute left-1/2 -translate-x-1/2 text-label font-semibold" aria-hidden="true">
-            {phase === "loading" ? "" : `${index + 1} / ${QUESTIONS_PER_SET}`}
+          <p className="absolute left-1/2 -translate-x-1/2 text-label font-bold tabular-nums" aria-hidden="true">
+            {phase === "loading" ? "" : (
+              <>
+                {index + 1}<span className="text-fg-muted"> / {QUESTIONS_PER_SET}</span>
+              </>
+            )}
           </p>
           <span className="w-16" />
         </div>
         <div className="container-test page-x relative pb-1">
           <ProgressBar answered={answered} />
           {halfwayChip && (
-            <span className="anim-fade absolute right-5 top-3 rounded-[14px] bg-primary px-3 py-1 text-caption font-semibold text-white md:right-8">
+            <span className="anim-fade absolute right-6 top-4 rounded-full bg-accent px-3 py-1 text-caption font-bold text-fg md:right-12">
               {COPY.halfway}
             </span>
           )}
         </div>
       </header>
 
-      <main className="container-test page-x flex flex-1 flex-col pb-[calc(16px+env(safe-area-inset-bottom))]">
+      <main className="container-test page-x flex flex-1 flex-col pb-[calc(20px+env(safe-area-inset-bottom))]">
         <p className="sr-only" aria-live="polite">
           {phase === "question" ? `${index + 1}번째 질문` : ""}
         </p>
         {phase === "loading" ? (
-          <div className="flex flex-1 flex-col gap-4 pt-10" aria-hidden="true">
-            <div className="skeleton mx-auto size-40 rounded-[40px]" />
-            <div className="skeleton h-8 w-3/4 rounded" />
+          <div className="flex flex-1 flex-col gap-6 pt-10" aria-hidden="true">
+            <div className="skeleton size-24 rounded-full" />
+            <div className="skeleton h-10 w-3/4" />
           </div>
         ) : (
           <div key={index} className={cn("flex flex-1 flex-col", animClass)}>
-            <div className="flex flex-col items-center pt-6 [@media(max-height:500px)]:hidden">
-              <img src={withBase(question.illustration)} alt="" width={160} height={160} className="size-40 lg:size-[200px]" />
-            </div>
-            <div className="relative mt-6">
-              <p className="text-label font-semibold text-primary">
+            <div className="flex items-end justify-between gap-6 pt-8 lg:pt-12">
+              <p className="text-display-sm font-black leading-none lg:text-display">
                 Q{index + 1}
-                {index === QUESTIONS_PER_SET - 1 && <span className="ml-2 text-caption font-normal text-fg-muted">{COPY.lastQuestion}</span>}
               </p>
-              <h1 ref={titleRef} id="question-title" tabIndex={-1} className="mt-1 text-h1 font-bold outline-none lg:text-h1-lg">
+              <img src={withBase(question.illustration)} alt="" width={200} height={200} className="size-24 lg:size-28 [@media(max-height:500px)]:hidden" />
+            </div>
+            <div className="relative mt-6 border-t border-fg pt-6">
+              {index === QUESTIONS_PER_SET - 1 && <p className="mb-2 text-label font-bold text-fg-muted">{COPY.lastQuestion}</p>}
+              <h1 ref={titleRef} id="question-title" tabIndex={-1} className="text-h1 font-extrabold outline-none lg:text-h1-lg">
                 {question.text}
               </h1>
               {q1Hint && (
-                <p className="anim-fade mt-3 rounded-xl bg-bg-subtle px-3 py-2 text-caption text-fg-muted">{COPY.q1Hint}</p>
+                <p className="anim-fade mt-4 border-l-2 border-accent pl-3 text-label text-fg-muted">{COPY.q1Hint}</p>
               )}
             </div>
-            <div className="min-h-6 flex-1" />
+            <div className="min-h-8 flex-1" />
             <ChoiceGroup question={question} selected={answers[index] ?? null} onSelect={select} labelledBy="question-title" />
-            <p className="mt-5 text-center text-caption text-fg-muted">{COPY.testFooter}</p>
-            <div className="mt-1 flex items-center justify-center gap-2 text-caption text-fg-muted">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-caption text-fg-muted">
+              <p>{COPY.testFooter}</p>
+              <div className="flex items-center gap-2">
               <span className="hidden lg:inline">{shortcutsOff ? "" : "키보드 A/B 또는 1/2로 선택"}</span>
-              <button type="button" onClick={toggleShortcuts} className="h-8 px-1 underline-offset-2 hover:underline">
+              <button type="button" onClick={toggleShortcuts} className="ink-link h-8 px-1 font-semibold">
                 {shortcutsOff ? "단축키 켜기" : "단축키 끄기"}
               </button>
+              </div>
             </div>
           </div>
         )}

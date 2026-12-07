@@ -19,26 +19,29 @@ export function TypeGrid({ types }: { types: TypeProfile[] }) {
 
   return (
     <>
-      <div role="group" aria-label="그룹 필터" className="mt-5 flex flex-wrap gap-2">
+      <div role="group" aria-label="그룹 필터" className="mt-8 flex flex-wrap gap-2">
         {filters.map(([g, label]) => (
           <button
             key={g}
             type="button"
             aria-pressed={group === g}
             onClick={() => setGroup(g)}
-            className={cn("h-9 rounded-full px-4 text-label font-semibold", group === g ? "bg-primary text-white" : "bg-bg-subtle text-fg hover:bg-track")}
+            className={cn(
+              "h-10 rounded-full border-[1.5px] px-5 text-label font-bold transition-colors",
+              group === g ? "border-fg bg-fg text-bg" : "border-fg/25 text-fg hover:border-fg",
+            )}
           >
             {label}
           </button>
         ))}
       </div>
       <p className="sr-only" aria-live="polite">{shown.length}개 유형</p>
-      <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+      <ul className="mt-10 grid grid-cols-2 border-l border-t border-line md:grid-cols-3 lg:grid-cols-4">
         {shown.map((t) => (
-          <li key={t.code}>
+          <li key={t.code} className="border-b border-r border-line">
             <TypeMiniCard
               profile={t}
-              badge={t.code === mine ? <span className="absolute right-2 top-2 rounded-xl bg-primary px-2 py-0.5 text-caption font-semibold text-white">내 유형</span> : undefined}
+              badge={t.code === mine ? <span className="absolute right-3 top-3 rounded-full bg-fg px-2.5 py-0.5 text-caption font-bold text-bg">내 유형</span> : undefined}
             />
           </li>
         ))}

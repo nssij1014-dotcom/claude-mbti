@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function TypesPage() {
   return (
-    <div className="container-wide page-x pt-8 lg:pt-12">
-      <h1 className="text-h1 font-bold lg:text-h1-lg">16가지 유형 둘러보기</h1>
+    <div className="container-wide page-x pt-12 lg:pt-20">
+      <h1 className="text-display-sm font-black lg:text-display-lg">16가지 유형 둘러보기</h1>
       <TypeGrid types={getAllTypes()} />
     </div>
   );

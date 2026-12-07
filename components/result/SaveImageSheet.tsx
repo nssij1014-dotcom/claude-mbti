@@ -110,10 +110,10 @@ export function SaveImageSheet({ open, onOpenChange, shareId, typeCode }: { open
               onClick={() => setFormat(f.id)}
               className={cn(
                 "flex flex-col items-center gap-2 rounded-card p-3",
-                format === f.id ? "border-2 border-primary bg-primary-soft p-[11px]" : "border-[1.5px] border-line-strong",
+                format === f.id ? "border-2 border-fg bg-accent p-[11px]" : "border-[1.5px] border-fg/30 hover:border-fg",
               )}
             >
-              <div className={cn("relative flex w-full max-h-[220px] items-center justify-center overflow-hidden rounded-lg", f.aspect)}>
+              <div className={cn("relative flex w-full max-h-[220px] items-center justify-center overflow-hidden rounded-sm", f.aspect)}>
                 {!loaded[f.id] && <div className="skeleton absolute inset-0" aria-hidden="true" />}
                 {open && (
                   <img
@@ -135,7 +135,7 @@ export function SaveImageSheet({ open, onOpenChange, shareId, typeCode }: { open
           <p className="mt-3 text-caption text-fg-muted">
             {COPY.inAppSaveHint}{" "}
             {inApp === "kakao" ? (
-              <a className="font-semibold text-primary underline" href={`kakaotalk://web/openExternal?url=${encodeURIComponent(externalUrl)}`}>
+              <a className="ink-link font-bold" href={`kakaotalk://web/openExternal?url=${encodeURIComponent(externalUrl)}`}>
                 브라우저로 열기
               </a>
             ) : (

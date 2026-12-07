@@ -19,8 +19,8 @@ export function StaticResult({ typeCode, scores, onRetake }: { typeCode: TypeCod
         {profile ? (
           <ResultView profile={profile} scores={scores} shareId={null} matches={matches} mode="owner" animate onRetake={onRetake} />
         ) : (
-          <div className="container-result page-x pt-5" aria-hidden="true">
-            <div className="skeleton h-[480px] rounded-[24px]" />
+          <div className="mx-auto w-full max-w-[760px] page-x pt-8 lg:max-w-[1120px] lg:pt-16" aria-hidden="true">
+            <div className="skeleton h-[520px] rounded-card lg:w-[380px]" />
           </div>
         )}
       </main>

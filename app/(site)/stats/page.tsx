@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function StatsPage() {
   const meta = Object.fromEntries(
-    getAllTypes().map((t) => [t.code, { nickname: t.nickname, group: t.group, primary: t.theme.primary, soft: t.theme.soft }]),
+    getAllTypes().map((t) => [t.code, { nickname: t.nickname, group: t.group }]),
   );
   return <StatsView meta={meta} />;
 }

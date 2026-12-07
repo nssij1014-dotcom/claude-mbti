@@ -39,6 +39,16 @@ export function emblemSvg(code: TypeCode, theme: Theme): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640"><rect width="640" height="640" rx="160" fill="${theme.soft}"/>${shapes}</svg>`;
 }
 
+/**
+ * 배경 타일 없이 도형만 그린 엠블럼(웹 UI용, 에디토리얼 톤). 도형 영역만 남도록 잘라 낸다.
+ * color에 "currentColor"를 주면 인라인 SVG가 주변 글자색(토큰)을 따른다.
+ */
+export function emblemMarkSvg(code: TypeCode, color: string): string {
+  const pos: [number, number][] = [[210, 210], [430, 210], [210, 430], [430, 430]];
+  const shapes = code.split("").map((l, i) => shape(l, pos[i]![0], pos[i]![1], color)).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 100 440 440" width="440" height="440">${shapes}</svg>`;
+}
+
 export function emblemDataUri(code: TypeCode, theme: Theme): string {
   return `data:image/svg+xml;base64,${Buffer.from(emblemSvg(code, theme)).toString("base64")}`;
 }

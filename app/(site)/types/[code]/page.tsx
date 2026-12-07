@@ -39,24 +39,26 @@ export default async function TypeDetailPage({ params }: Params) {
   const matches = profile.goodMatches.map((m) => ({ code: m.code, nickname: getTypeProfile(m.code).nickname, reason: m.reason }));
 
   return (
-    <div className="mx-auto w-full max-w-[720px] page-x pt-5 lg:grid lg:max-w-[960px] lg:grid-cols-[360px_minmax(0,560px)] lg:gap-10 lg:pt-10">
-      <aside className="lg:sticky lg:top-24 lg:self-start">
+    <div className="mx-auto w-full max-w-[760px] page-x pt-8 lg:grid lg:max-w-[1120px] lg:grid-cols-[380px_minmax(0,600px)] lg:justify-between lg:gap-16 lg:pt-16">
+      <aside className="lg:sticky lg:top-28 lg:self-start">
         <ResultCard profile={profile} variant="intro" />
-        <ButtonLink href="/test" className="mt-4 lg:w-full">내 유형도 알아보기</ButtonLink>
+        <ButtonLink href="/test" className="mt-6 lg:w-full">내 유형도 알아보기</ButtonLink>
       </aside>
-      <div className="mt-10 flex flex-col gap-10 lg:mt-0 lg:gap-14">
+      <div className="mt-16 flex flex-col gap-16 lg:mt-0 lg:gap-20">
         <SummarySection profile={profile} />
         <TraitsSection profile={profile} />
         <StrengthsSection profile={profile} />
         <CareersSection profile={profile} />
         <MatchesSection matches={matches} />
         <TipsSection profile={profile} />
-        <nav aria-label="다른 유형" className="flex justify-between border-t border-line pt-6">
-          <Link href={`/types/${prev.code}`} className="inline-flex h-11 items-center text-label font-semibold hover:underline">
-            &lt; {prev.code} {prev.nickname}
+        <nav aria-label="다른 유형" className="grid grid-cols-2 border-t border-fg">
+          <Link href={`/types/${prev.code}`} className="flex flex-col gap-1 py-6 pr-4 transition-colors hover:bg-accent">
+            <span className="text-caption font-bold text-fg-muted">이전 유형</span>
+            <span className="text-h3 font-extrabold lg:text-h3-lg">&lt; {prev.code} {prev.nickname}</span>
           </Link>
-          <Link href={`/types/${next.code}`} className="inline-flex h-11 items-center text-label font-semibold hover:underline">
-            {next.code} {next.nickname} &gt;
+          <Link href={`/types/${next.code}`} className="flex flex-col items-end gap-1 border-l border-line py-6 pl-4 text-right transition-colors hover:bg-accent">
+            <span className="text-caption font-bold text-fg-muted">다음 유형</span>
+            <span className="text-h3 font-extrabold lg:text-h3-lg">{next.code} {next.nickname} &gt;</span>
           </Link>
         </nav>
       </div>

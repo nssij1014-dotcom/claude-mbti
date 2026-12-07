@@ -38,7 +38,7 @@ export function DeleteRequest({ shareId }: { shareId: string }) {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="h-11 text-caption text-fg-muted underline-offset-2 hover:underline">
+      <button type="button" onClick={() => setOpen(true)} className="ink-link h-11 text-caption text-fg-muted">
         내 결과 삭제하기
       </button>
       <Sheet open={open} onOpenChange={setOpen} title="결과를 삭제할까요?" description="삭제하면 공유한 링크도 더 이상 열리지 않아요." role="alertdialog" initialFocusRef={keepRef}>

@@ -7,12 +7,17 @@ export function TypeMiniCard({ profile, size = "md", badge }: { profile: TypePro
   return (
     <Link
       href={`/types/${profile.code}`}
-      className={cn("relative flex flex-col items-center rounded-card border border-line text-center hover:bg-bg-subtle", size === "sm" ? "p-2" : "p-4")}
+      className={cn(
+        "relative flex h-full flex-col transition-colors duration-150 hover:bg-accent",
+        size === "sm" ? "items-center gap-2 px-2 py-4" : "items-start gap-4 p-5 lg:p-6",
+      )}
     >
       {badge}
-      <img src={withBase(profile.illustration.src)} alt="" width={96} height={96} loading="lazy" className={size === "sm" ? "size-12" : "size-24"} />
-      <span className={cn("font-bold", size === "sm" ? "mt-1 text-label" : "mt-2 text-h3 lg:text-h3-lg")}>{profile.code}</span>
-      <span className={size === "md" ? "text-caption text-fg-muted" : "sr-only"}>{profile.nickname}</span>
+      <img src={withBase(profile.illustration.src)} alt="" width={96} height={96} loading="lazy" className={size === "sm" ? "size-9" : "size-14"} />
+      <span className="flex flex-col">
+        <span className={cn("font-black tracking-[-0.01em]", size === "sm" ? "text-label" : "text-h2 lg:text-h2-lg")}>{profile.code}</span>
+        <span className={size === "md" ? "mt-0.5 text-label text-fg-muted" : "sr-only"}>{profile.nickname}</span>
+      </span>
     </Link>
   );
 }

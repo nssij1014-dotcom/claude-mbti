@@ -12,9 +12,9 @@ export function ProgressBar({ answered }: { answered: number }) {
       aria-valuemax={QUESTIONS_PER_SET}
       aria-valuenow={answered}
       aria-valuetext={`${QUESTIONS_PER_SET}문항 중 ${answered}문항 완료`}
-      className="h-1.5 w-full overflow-hidden rounded-[3px] bg-track"
+      className="h-1 w-full overflow-hidden bg-track"
     >
-      <div className="h-full rounded-[3px] bg-primary transition-[width] duration-250 ease-out" style={{ width: `${pct}%` }} />
+      <div className="h-full bg-fg transition-[width] duration-300 ease-out" style={{ width: `${pct}%` }} />
       <span className="sr-only">{pct}%</span>
     </div>
   );

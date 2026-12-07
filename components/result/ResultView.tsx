@@ -73,31 +73,31 @@ function OwnerView({ profile, scores, shareId, matches, pending, animate, onReta
   );
 
   return (
-    <div className="mx-auto w-full max-w-[720px] page-x pt-5 lg:grid lg:max-w-[960px] lg:grid-cols-[360px_minmax(0,560px)] lg:gap-10 lg:pt-10">
-      <aside className="lg:sticky lg:top-24 lg:self-start">
+    <div className="mx-auto w-full max-w-[760px] page-x pt-8 lg:grid lg:max-w-[1120px] lg:grid-cols-[380px_minmax(0,600px)] lg:justify-between lg:gap-16 lg:pt-16">
+      <aside className="lg:sticky lg:top-28 lg:self-start">
         <ResultCard profile={profile} variant="mine" animate={animate} />
-        <InfoBanner className="mt-3">{COPY.resultDisclaimer}</InfoBanner>
+        <InfoBanner className="mt-5">{COPY.resultDisclaimer}</InfoBanner>
         {pending && (
-          <InfoBanner className="mt-2" tone="warn">
+          <InfoBanner className="mt-3" tone="warn">
             {pending.status === "retrying" ? (
               COPY.pendingLink
             ) : (
               <span>
                 {COPY.pendingFailed}{" "}
-                <button type="button" onClick={pending.retry} className="font-semibold text-primary underline">다시 시도</button>
+                <button type="button" onClick={pending.retry} className="ink-link font-bold">다시 시도</button>
               </span>
             )}
           </InfoBanner>
         )}
-        {actions && <div ref={actionsRef} className="mt-4 flex gap-3 max-[359px]:flex-col lg:flex-col">{actions}</div>}
+        {actions && <div ref={actionsRef} className="mt-6 flex gap-3 max-[359px]:flex-col lg:flex-col">{actions}</div>}
         {friendRef && (
-          <Link href={`/result/${friendRef.shareId}`} className="mt-3 inline-flex h-11 items-center text-label font-semibold text-primary hover:underline">
+          <Link href={`/result/${friendRef.shareId}`} className="ink-link mt-4 inline-flex h-11 items-center text-label font-bold">
             {friendRef.typeCode ? `친구(${friendRef.typeCode})의 결과 보기 >` : "친구의 결과 보기 >"}
           </Link>
         )}
       </aside>
 
-      <div className="mt-10 flex flex-col gap-10 lg:mt-0 lg:gap-14">
+      <div className="mt-16 flex flex-col gap-16 lg:mt-0 lg:gap-20">
         <AxisBreakdown scores={scores} />
         <TraitsSection profile={profile} />
         <StrengthsSection profile={profile} />
@@ -105,8 +105,8 @@ function OwnerView({ profile, scores, shareId, matches, pending, animate, onReta
         <MatchesSection matches={matches} />
         <TipsSection profile={profile} />
         <RatioCard code={profile.code} />
-        <div className="flex flex-col items-center gap-2">
-          <Button variant="secondary" className="w-full" onClick={retake}>{COPY.retake}</Button>
+        <div className="flex flex-col items-start gap-2">
+          <Button variant="secondary" className="w-full sm:w-auto" onClick={retake}>{COPY.retake}</Button>
           {shareId && <DeleteRequest shareId={shareId} />}
         </div>
       </div>
@@ -131,43 +131,43 @@ function FriendView({ profile, scores, shareId }: Props) {
   );
 
   return (
-    <div className="container-result page-x pt-5 lg:pt-10">
-      <p className="mb-3 inline-flex h-7 items-center gap-1 rounded-[14px] bg-primary-soft px-3 text-caption font-semibold text-primary">
+    <div className="container-result page-x pt-8 lg:pt-16">
+      <p className="mb-4 inline-flex h-7 items-center gap-1.5 rounded-full border border-fg px-3 text-caption font-bold">
         {COPY.friendLabel}
         <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true"><circle cx="5" cy="8" r="2.5" fill="currentColor" /><circle cx="11" cy="8" r="2.5" fill="currentColor" /></svg>
       </p>
       <ResultCard profile={profile} variant="friend" />
-      <div className="mt-4 flex flex-col items-center gap-1">
+      <div className="mt-6 flex flex-col items-start gap-1">
         {cta}
         {mine && mine.shareId !== shareId && (
-          <Link href={`/result/${mine.shareId}`} className="inline-flex h-11 items-center text-label font-semibold text-primary hover:underline">
+          <Link href={`/result/${mine.shareId}`} className="ink-link inline-flex h-11 items-center text-label font-bold">
             내 결과 보기 ({mine.typeCode})
           </Link>
         )}
       </div>
 
-      <div className="mt-10 flex flex-col gap-10">
+      <div className="mt-16 flex flex-col gap-16">
         <SummarySection profile={profile} />
         <AxisBreakdown scores={scores} compact />
         <Accordion.Root type="single" collapsible>
-          <Accordion.Item value="more" className="rounded-card border border-line">
+          <Accordion.Item value="more" className="border-y border-fg">
             <Accordion.Header>
-              <Accordion.Trigger className="group flex h-14 w-full items-center justify-between px-5 text-label font-semibold">
+              <Accordion.Trigger className="group flex h-16 w-full items-center justify-between text-h3 font-extrabold transition-colors hover:bg-bg-subtle">
                 특징·강점·약점 더 보기
                 <svg viewBox="0 0 20 20" className="size-5 transition-transform group-data-[state=open]:rotate-180" aria-hidden="true">
                   <path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                 </svg>
               </Accordion.Trigger>
             </Accordion.Header>
-            <Accordion.Content className="flex flex-col gap-8 px-5 pb-6 pt-2">
+            <Accordion.Content className="flex flex-col gap-12 pb-8 pt-4">
               <TraitsSection profile={profile} />
               <StrengthsSection profile={profile} />
             </Accordion.Content>
           </Accordion.Item>
         </Accordion.Root>
-        <div className="flex flex-col items-center gap-2">
-          <Button variant="text" onClick={share}>이 결과 공유하기</Button>
-          <Link href={`/types/${profile.code}`} className="inline-flex h-11 items-center text-label font-semibold text-fg-muted hover:underline">
+        <div className="flex flex-col items-start gap-1">
+          <Button variant="text" className="-ml-2" onClick={share}>이 결과 공유하기</Button>
+          <Link href={`/types/${profile.code}`} className="ink-link inline-flex h-11 items-center text-label font-bold text-fg-muted">
             {profile.code} 유형 자세히 보기
           </Link>
         </div>

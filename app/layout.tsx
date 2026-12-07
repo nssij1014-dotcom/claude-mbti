@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FFFFFF",
+  themeColor: "#F6F5F0", // --color-bg (메타 태그라 CSS 변수를 쓸 수 없다)
 };
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;

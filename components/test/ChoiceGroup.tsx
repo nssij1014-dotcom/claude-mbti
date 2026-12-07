@@ -46,26 +46,26 @@ export function ChoiceGroup({
             onClick={() => onSelect(opt.key)}
             onKeyDown={(e) => onKeyDown(e, i)}
             className={cn(
-              "flex min-h-[72px] w-full items-center gap-3 rounded-card p-5 text-left text-choice font-medium transition-colors duration-50",
+              "flex min-h-[80px] w-full items-center gap-4 rounded-card p-5 text-left text-choice font-semibold transition-colors duration-150",
+              // 선택 상태는 색 + 체크 아이콘 + 굵은 테두리로 함께 표시한다 (PRD 5.7)
               isSelected
-                ? "border-2 border-primary bg-primary-soft p-[19px]"
-                : "border-[1.5px] border-line-strong bg-bg hover:bg-bg-subtle",
+                ? "border-2 border-fg bg-accent p-[19px]"
+                : "border-[1.5px] border-fg/30 bg-bg hover:border-fg hover:bg-bg-subtle",
             )}
           >
             <span
               aria-hidden="true"
               className={cn(
-                "grid size-7 shrink-0 place-items-center rounded-full text-label font-bold",
-                isSelected ? "bg-primary text-white" : "bg-bg-subtle text-fg-muted",
+                "grid size-8 shrink-0 place-items-center rounded-full text-label font-black",
+                isSelected ? "bg-fg text-accent" : "border-[1.5px] border-fg/30 text-fg",
               )}
             >
               {opt.key}
             </span>
             <span className="flex-1">{opt.label}</span>
             {isSelected && (
-              <svg viewBox="0 0 20 20" className="size-5 shrink-0 text-primary" aria-hidden="true">
-                <circle cx="10" cy="10" r="10" fill="currentColor" />
-                <path d="M6 10.2l2.6 2.6L14 7.4" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <svg viewBox="0 0 20 20" className="size-6 shrink-0 text-fg" aria-hidden="true">
+                <path d="M4.5 10.5l3.8 3.8L15.5 6.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             )}
           </button>

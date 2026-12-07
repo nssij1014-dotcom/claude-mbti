@@ -36,7 +36,7 @@ export function Toaster() {
       {items.map((t) => (
         <div
           key={t.id}
-          className="anim-fade flex w-full max-w-[360px] items-center gap-2 rounded-xl bg-fg px-4 py-3 text-label text-white shadow-lg"
+          className="anim-fade flex w-full max-w-[360px] items-center gap-3 rounded-card bg-fg px-4 py-3 text-label font-semibold text-bg"
         >
           <span aria-hidden="true" className={ICON[t.tone]}>
             {t.tone === "success" ? "✓" : t.tone === "error" ? "!" : "i"}

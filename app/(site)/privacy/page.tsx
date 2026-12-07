@@ -52,7 +52,7 @@ export default function PrivacyPage() {
         <h2>결과 삭제 요청</h2>
         <p>결과를 만든 브라우저에서는 결과 페이지 하단의 &lsquo;내 결과 삭제하기&rsquo;로 바로 삭제할 수 있어요.</p>
         <p>
-          다른 기기이거나 브라우저 데이터를 지운 경우, 결과 페이지 주소를 첨부해 <a className="font-semibold text-primary underline" href={`mailto:${CONTACT}`}>{CONTACT}</a>로 요청해 주세요. 삭제된 결과는 30일 이내에 완전히 파기돼요.
+          다른 기기이거나 브라우저 데이터를 지운 경우, 결과 페이지 주소를 첨부해 <a className="ink-link font-bold" href={`mailto:${CONTACT}`}>{CONTACT}</a>로 요청해 주세요. 삭제된 결과는 30일 이내에 완전히 파기돼요.
         </p>
       </section>
     </DocPage>

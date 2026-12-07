@@ -1,4 +1,5 @@
 // 버튼 (PRD 5.2 컴포넌트 규칙): Primary 56px(데스크톱 52px), Secondary 48px, 텍스트 버튼 44px
+// Primary = 옐로우 면 + 잉크 테두리·글자(옐로우는 글자색으로 쓰지 않는다), Secondary = 잉크 선, Text = 밑줄 링크
 
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
@@ -7,13 +8,13 @@ import { cn } from "./cn";
 type Variant = "primary" | "secondary" | "text";
 
 const base =
-  "inline-flex items-center justify-center gap-2 select-none transition-[background-color,transform,filter] duration-100 disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 select-none transition-[background-color,color,border-color] duration-150 disabled:cursor-not-allowed";
 const variants: Record<Variant, string> = {
   primary:
-    "h-14 lg:h-[52px] w-full lg:w-auto lg:min-w-60 px-6 rounded-btn bg-primary text-white text-base font-bold hover:brightness-95 active:bg-primary-pressed active:scale-[0.98] disabled:bg-disabled disabled:text-white disabled:active:scale-100 disabled:hover:brightness-100",
+    "h-14 lg:h-[52px] w-full lg:w-auto lg:min-w-60 px-8 rounded-btn border-[1.5px] border-fg bg-accent text-fg text-base font-extrabold tracking-[-0.01em] hover:bg-accent-hover active:bg-fg active:text-bg disabled:border-disabled disabled:bg-bg-subtle disabled:text-fg-muted",
   secondary:
-    "h-12 px-5 rounded-btn border-[1.5px] border-primary bg-bg text-primary text-label font-semibold hover:bg-primary-soft active:scale-[0.98] disabled:border-disabled disabled:text-disabled",
-  text: "h-11 px-2 text-label font-semibold text-primary hover:underline disabled:text-disabled",
+    "h-12 px-6 rounded-btn border-[1.5px] border-fg bg-transparent text-fg text-label font-bold hover:bg-fg hover:text-bg active:bg-primary-pressed active:text-bg disabled:border-disabled disabled:text-fg-muted disabled:hover:bg-transparent",
+  text: "ink-link h-11 px-2 text-label font-bold text-fg disabled:text-fg-muted disabled:no-underline",
 };
 
 export function buttonClass(variant: Variant = "primary", extra?: string) {

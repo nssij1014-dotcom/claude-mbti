@@ -38,13 +38,10 @@ export function HeroCta({ nicknames }: { nicknames: Record<string, string> }) {
 
   return (
     <>
-      <Button ref={ctaRef} onClick={start} className="mt-8 lg:w-auto">{COPY.startCta}</Button>
-      <p className="mt-2 text-caption text-fg-muted">{COPY.landingDisclaimer}</p>
+      <Button ref={ctaRef} onClick={start} className="mt-10 lg:w-auto">{COPY.startCta}</Button>
+      <p className="mt-3 text-caption text-fg-muted">{COPY.landingDisclaimer}</p>
       {last && (
-        <Link
-          href={`/result/${last.shareId}`}
-          className="mt-4 inline-flex min-h-11 items-center gap-1 rounded-full bg-primary-soft px-4 text-label font-semibold text-primary"
-        >
+        <Link href={`/result/${last.shareId}`} className="ink-link mt-5 inline-flex min-h-11 items-center gap-1 text-label font-bold">
           지난 결과: {last.typeCode}
           {nicknames[last.typeCode] ? ` · ${nicknames[last.typeCode]}` : ""} &gt;
         </Link>

@@ -2,62 +2,61 @@
 
 /* 디자인 토큰 — PRD 5.2. 컴포넌트에서는 HEX를 직접 쓰지 않고 이 토큰만 쓴다. */
 @theme {
-  --color-primary: #5B4BDB;
-  --color-primary-pressed: #4636B8;
-  --color-primary-soft: #EFEDFC;
-  --color-fg: #1A1A1F;
-  --color-fg-muted: #5C5F6A;
-  --color-line: #DADCE3;
-  --color-line-strong: #8A8E99;
-  --color-bg: #FFFFFF;
-  --color-bg-subtle: #F6F7F9;
-  --color-success: #1E7F4F;
-  --color-error: #C62828;
-  --color-info: #1D5FBF;
-  --color-info-bg: #EAF1FB;
-  --color-focus: #1D5FBF;
-  --color-track: #E6E7EC;
-  --color-disabled: #C9CBD3;
-  --color-primary-muted: #B8B0F2;
-  --color-warn: #8A4B12;
-  --color-warn-bg: #FFF4E5;
-  /* 어두운 토스트 배경(#1A1A1F) 위 아이콘 색 */
-  --color-toast-success: #7EE0AE;
-  --color-toast-error: #FF9C9C;
-  --color-toast-info: #9CC2FF;
+  /* 에디토리얼 미니멀: 오프화이트 종이 + 잉크 블랙 + 파스텔 옐로우 포인트.
+     옐로우는 대비가 낮아 글자색으로 쓰지 않고 면(버튼·선택·하이라이트)으로만 쓴다. 그 위 글자는 항상 잉크. */
+  --color-bg: #F6F5F0;
+  --color-bg-subtle: #ECEBE4;
+  --color-fg: #1B1B19;
+  --color-fg-muted: #57564F;
+  --color-line: #DAD8CF;
+  --color-line-strong: #86847A;
+  --color-primary: #1B1B19;
+  --color-primary-pressed: #000000;
+  --color-primary-soft: #F7EA9C;
+  --color-primary-muted: #BDBBB1;
+  --color-accent: #F5E27D;
+  --color-accent-hover: #EDD55B;
+  --color-success: #2E6A41;
+  --color-error: #B3261E;
+  --color-info: #1B1B19;
+  --color-info-bg: #ECEBE4;
+  --color-focus: #1B1B19;
+  --color-track: #E2E0D7;
+  --color-disabled: #C8C6BC;
+  --color-warn: #6B4F00;
+  --color-warn-bg: #FBF1C4;
+  /* 잉크 토스트 배경(#1B1B19) 위 아이콘 색 */
+  --color-toast-success: #F5E27D;
+  --color-toast-error: #FFA8A0;
+  --color-toast-info: #F6F5F0;
 
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
-  /* 타이포그래피: 모바일 기본, *-lg는 데스크톱 */
-  --text-display: 40px;   --text-display--line-height: 48px;
-  --text-display-sm: 34px; --text-display-sm--line-height: 42px;
-  --text-display-lg: 56px; --text-display-lg--line-height: 64px;
-  --text-h1: 26px;        --text-h1--line-height: 34px;
-  --text-h1-lg: 32px;     --text-h1-lg--line-height: 42px;
-  --text-h2: 20px;        --text-h2--line-height: 28px;
-  --text-h2-lg: 24px;     --text-h2-lg--line-height: 32px;
-  --text-h3: 17px;        --text-h3--line-height: 24px;
-  --text-h3-lg: 18px;     --text-h3-lg--line-height: 26px;
-  --text-body: 16px;      --text-body--line-height: 26px;
-  --text-choice: 17px;    --text-choice--line-height: 24px;
-  --text-label: 14px;     --text-label--line-height: 20px;
-  --text-caption: 13px;   --text-caption--line-height: 20px;
+  /* 타이포그래피: 굵기와 크기 차이로 위계를 만든다. 모바일 기본, *-lg는 데스크톱 */
+  --text-mega: 76px;       --text-mega--line-height: 76px;
+  --text-mega-lg: 96px;    --text-mega-lg--line-height: 92px;
+  --text-display: 44px;    --text-display--line-height: 50px;
+  --text-display-sm: 38px; --text-display-sm--line-height: 44px;
+  --text-display-lg: 72px; --text-display-lg--line-height: 76px;
+  --text-h1: 30px;         --text-h1--line-height: 38px;
+  --text-h1-lg: 44px;      --text-h1-lg--line-height: 52px;
+  --text-h2: 22px;         --text-h2--line-height: 30px;
+  --text-h2-lg: 30px;      --text-h2-lg--line-height: 38px;
+  --text-h3: 17px;         --text-h3--line-height: 26px;
+  --text-h3-lg: 19px;      --text-h3-lg--line-height: 28px;
+  --text-body: 16px;       --text-body--line-height: 28px;
+  --text-choice: 17px;     --text-choice--line-height: 26px;
+  --text-label: 14px;      --text-label--line-height: 20px;
+  --text-caption: 13px;    --text-caption--line-height: 20px;
 
-  --radius-btn: 14px;
-  --radius-card: 16px;
-  --radius-sheet: 20px;
+  --radius-btn: 999px;
+  --radius-card: 6px;
+  --radius-sheet: 18px;
 
   --breakpoint-sm: 360px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1440px;
-
-  --animate-shimmer: shimmer 1.2s linear infinite;
-}
-
-@keyframes shimmer {
-  0% { background-position: -200px 0; }
-  100% { background-position: 200px 0; }
 }
 
 @layer base {
@@ -74,55 +73,66 @@
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     min-height: 100dvh;
+    /* 한국어는 어절 단위로 줄바꿈해야 지면처럼 읽힌다 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.025em;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-fg);
   }
   :focus-visible {
     outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
   button:not(:disabled), [role="button"], a { cursor: pointer; }
 }
 
 @layer utilities {
-  .container-test { width: 100%; max-width: 560px; margin-inline: auto; }
-  .container-result { width: 100%; max-width: 720px; margin-inline: auto; }
-  .container-wide { width: 100%; max-width: 960px; margin-inline: auto; }
-  .page-x { padding-inline: 20px; }
+  .container-test { width: 100%; max-width: 600px; margin-inline: auto; }
+  .container-result { width: 100%; max-width: 760px; margin-inline: auto; }
+  .container-wide { width: 100%; max-width: 1120px; margin-inline: auto; }
+  .page-x { padding-inline: 24px; }
   @media (max-width: 359px) { .page-x { padding-inline: 16px; } }
-  @media (min-width: 768px) { .page-x { padding-inline: 32px; } }
+  @media (min-width: 768px) { .page-x { padding-inline: 48px; } }
   .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
-  .skeleton {
-    background: linear-gradient(90deg, var(--color-track) 0, var(--color-bg-subtle) 80px, var(--color-track) 160px);
-    background-size: 400px 100%;
-    animation: var(--animate-shimmer);
+  /* 로딩 자리 표시는 움직이지 않는 면으로만 (움직임 절제) */
+  .skeleton { background: var(--color-bg-subtle); }
+  /* 링크·텍스트 버튼의 밑줄: 호버 시 두꺼워진다 */
+  .ink-link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-thickness 150ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ink-link:hover { text-decoration-thickness: 2px; }
   }
 }
 
 /* 터치 기기에서는 hover 스타일 비활성 (PRD 5.4) */
 @custom-variant hover (&:hover) and (pointer: fine);
 
-/* 문항 전환 모션 (PRD 5.2) */
-@keyframes q-leave-fwd { to { opacity: 0; transform: translateX(-24px); } }
-@keyframes q-leave-back { to { opacity: 0; transform: translateX(24px); } }
-@keyframes q-enter-fwd { from { opacity: 0; transform: translateX(24px); } }
-@keyframes q-enter-back { from { opacity: 0; transform: translateX(-24px); } }
-@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+/* 모션은 호버와 '살짝 나타나기'만. 문항 전환도 가로 슬라이드 대신 짧은 페이드 (PRD 5.2의 전환 시간 유지) */
+@keyframes q-leave { to { opacity: 0; } }
+@keyframes q-enter { from { opacity: 0; transform: translateY(6px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes sheet-up { from { transform: translateY(100%); } }
 @keyframes slide-left { from { transform: translateX(100%); } }
 
-.q-leave-fwd { animation: q-leave-fwd 150ms ease-in forwards; }
-.q-leave-back { animation: q-leave-back 150ms ease-in forwards; }
-.q-enter-fwd { animation: q-enter-fwd 200ms ease-out; }
-.q-enter-back { animation: q-enter-back 200ms ease-out; }
-.anim-rise { animation: rise 400ms ease-out both; }
+.q-leave-fwd, .q-leave-back { animation: q-leave 150ms ease-in forwards; }
+.q-enter-fwd, .q-enter-back { animation: q-enter 240ms ease-out; }
+.anim-rise { animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .anim-fade { animation: fade-in 200ms ease-out both; }
 .anim-sheet { animation: sheet-up 220ms ease-out; }
 .anim-panel { animation: slide-left 220ms ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
-  .q-leave-fwd, .q-leave-back { animation: fade-out-only 100ms forwards; }
+  .q-leave-fwd, .q-leave-back { animation: q-leave 100ms forwards; }
   .q-enter-fwd, .q-enter-back, .anim-rise, .anim-sheet, .anim-panel { animation: fade-in 100ms ease-out both; }
-  .skeleton { animation: none; }
   *, *::before, *::after { transition-duration: 0ms !important; scroll-behavior: auto !important; }
 }
-@keyframes fade-out-only { to { opacity: 0; } }

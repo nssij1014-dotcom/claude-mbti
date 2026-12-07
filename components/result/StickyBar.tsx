@@ -26,8 +26,8 @@ export function StickyBar({ anchorRef, children, always }: { anchorRef: RefObjec
 
   if (!anchorHidden || footerVisible) return null;
   return (
-    <div className="anim-fade fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur lg:hidden">
-      <div className="container-result page-x flex h-[72px] items-center gap-3">{children}</div>
+    <div className="anim-fade fixed inset-x-0 bottom-0 z-30 border-t border-fg bg-bg pb-safe lg:hidden">
+      <div className="container-result page-x flex h-[76px] items-center gap-3">{children}</div>
     </div>
   );
 }

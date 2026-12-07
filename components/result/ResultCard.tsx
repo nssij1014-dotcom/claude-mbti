@@ -1,18 +1,10 @@
-// 결과 카드 (PRD S-04, S-05, S-09). 그룹 테마 색 배경, 그 자체로 캡처해도 완결된 정보를 담는다.
+// 결과 카드 (PRD S-04, S-05, S-09). 그 자체로 캡처해도 완결된 정보를 담는다.
+// 에디토리얼 톤: 파스텔 옐로우 지면 위에 4글자 코드를 가장 크게 둔다(화면에서 가장 강한 요소는 이것 하나).
 
-import type { CSSProperties } from "react";
 import type { TypeProfile } from "@core/schemas/content";
 import { cn } from "@/components/ui/cn";
 import { withBase } from "@/lib/deploy";
 import { GROUP_LABELS } from "@/lib/groups";
-
-export function themeVars(profile: TypeProfile): CSSProperties {
-  return {
-    "--theme-primary": profile.theme.primary,
-    "--theme-soft": profile.theme.soft,
-    "--theme-on": profile.theme.onPrimary,
-  } as CSSProperties;
-}
 
 export function ResultCard({
   profile,
@@ -29,38 +21,34 @@ export function ResultCard({
   const spelled = profile.code.split("").join(" ");
   return (
     <section
-      style={themeVars(profile)}
-      className="flex flex-col items-center rounded-[24px] bg-[var(--theme-primary)] px-6 py-8 text-center text-[var(--theme-on)]"
+      className={cn("flex flex-col rounded-card bg-accent text-fg", compact ? "p-6" : "p-6 sm:p-8", animate && "anim-rise")}
       aria-labelledby="result-code"
     >
-      {lead && <p className="text-caption opacity-90">{lead}</p>}
-      <h1 id="result-code" className={cn("font-extrabold tracking-[0.04em]", compact ? "text-h1 lg:text-h1-lg" : "text-display-sm sm:text-display lg:text-display-lg")}>
+      <div className="flex items-start justify-between gap-4">
+        {lead ? <p className="text-label font-bold">{lead}</p> : <span />}
+        <img
+          src={withBase(profile.illustration.src)}
+          alt={profile.illustration.alt}
+          width={compact ? 56 : 72}
+          height={compact ? 56 : 72}
+          className={compact ? "size-14" : "size-[72px]"}
+        />
+      </div>
+      <h1 id="result-code" className={cn("font-black tracking-[-0.04em]", compact ? "mt-2 text-display" : "mt-4 text-mega lg:text-mega-lg")}>
         <span className="sr-only">{`${spelled}, ${profile.nickname}`}</span>
-        <span aria-hidden="true" className="inline-flex">
-          {profile.code.split("").map((ch, i) => (
-            <span key={i} className={animate ? "anim-rise" : undefined} style={animate ? { animationDelay: `${i * 80}ms` } : undefined}>
-              {ch}
-            </span>
-          ))}
-          {compact && <span className="ml-2 font-bold">· {profile.nickname}</span>}
-        </span>
+        <span aria-hidden="true">{profile.code}</span>
       </h1>
-      {!compact && <p aria-hidden="true" className="mt-1 text-h2 font-bold lg:text-h2-lg">{profile.nickname}</p>}
-      <img
-        src={withBase(profile.illustration.src)}
-        alt={profile.illustration.alt}
-        width={compact ? 140 : 200}
-        height={compact ? 140 : 200}
-        className={cn("my-5 rounded-[40px]", compact ? "size-[140px]" : "size-[200px]")}
-      />
-      <p className="text-body">{profile.tagline}</p>
-      <ul className="mt-4 flex flex-wrap justify-center gap-2" aria-label="키워드">
+      <p aria-hidden="true" className={cn("font-extrabold tracking-[-0.025em]", compact ? "mt-1 text-h2" : "mt-2 text-h1 lg:text-h1")}>
+        {profile.nickname}
+      </p>
+      <p className={cn("text-body", compact ? "mt-4" : "mt-6")}>{profile.tagline}</p>
+      <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-1" aria-label="키워드">
         {profile.keywords.map((k) => (
-          <li key={k} className="inline-flex h-7 items-center rounded-[14px] bg-white/20 px-3 text-caption font-semibold">#{k}</li>
+          <li key={k} className="text-label font-bold">#{k}</li>
         ))}
       </ul>
       {!compact && (
-        <p className="mt-4 text-caption font-semibold opacity-95">
+        <p className="mt-8 border-t border-fg pt-4 text-label font-bold">
           {GROUP_LABELS[profile.group].label}({profile.group})
         </p>
       )}
